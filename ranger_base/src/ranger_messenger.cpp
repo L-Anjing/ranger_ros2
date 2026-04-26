@@ -67,16 +67,17 @@ void RangerROSMessenger::LoadParameters() {
   base_frame_ = node_->declare_parameter<std::string>("base_frame", "base_link");
   update_rate_ = node_->declare_parameter<int>("update_rate", 50);
   odom_topic_name_ = node_->declare_parameter<std::string>("odom_topic_name", "odom");
+  cmd_vel_topic_name_ = node_->declare_parameter<std::string>("cmd_vel_topic_name", "/cmd_vel");
   publish_odom_tf_ = node_->declare_parameter<bool>("publish_odom_tf",false);
 
   RCLCPP_INFO(node_->get_logger(),
       "Successfully loaded the following parameters: \n port_name: %s\n "
       "robot_model: %s\n odom_frame: %s\n base_frame: %s\n "
-      "update_rate: %d\n odom_topic_name: %s\n "
+      "update_rate: %d\n odom_topic_name: %s\n cmd_vel_topic_name: %s\n "
       "publish_odom_tf: %d\n",
       port_name_.c_str(), robot_model_.c_str(), odom_frame_.c_str(),
       base_frame_.c_str(), update_rate_, odom_topic_name_.c_str(),
-      publish_odom_tf_);
+      cmd_vel_topic_name_.c_str(), publish_odom_tf_);
 
   // load robot parameters
   if (robot_model_ == "ranger_mini_v1") {
@@ -166,7 +167,7 @@ void RangerROSMessenger::SetupSubscription() {
 
   // subscriber
   motion_cmd_sub_ = node_->create_subscription<geometry_msgs::msg::Twist>(
-      "/cmd_vel", 5, std::bind(&RangerROSMessenger::TwistCmdCallback, this, std::placeholders::_1)
+      cmd_vel_topic_name_, 5, std::bind(&RangerROSMessenger::TwistCmdCallback, this, std::placeholders::_1)
       );
   tf_broadcaster_ = std::make_shared<tf2_ros::TransformBroadcaster>(node_);
 }

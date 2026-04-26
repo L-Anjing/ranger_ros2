@@ -21,6 +21,8 @@ def generate_launch_description():
                                                 description='Base link frame id')
     odom_topic_arg = DeclareLaunchArgument('odom_topic_name', default_value='odom',
                                            description='Odometry topic name')
+    cmd_vel_topic_arg = DeclareLaunchArgument('cmd_vel_topic_name', default_value='/cmd_vel',
+                                              description='Twist command topic name')
 
     simulated_robot_arg = DeclareLaunchArgument('simulated_robot', default_value='false',
                                                    description='Whether running with simulator')
@@ -41,8 +43,10 @@ def generate_launch_description():
                 'odom_frame': launch.substitutions.LaunchConfiguration('odom_frame'),
                 'base_frame': launch.substitutions.LaunchConfiguration('base_frame'),
                 'odom_topic_name': launch.substitutions.LaunchConfiguration('odom_topic_name'),
+                'cmd_vel_topic_name': launch.substitutions.LaunchConfiguration('cmd_vel_topic_name'),
                 'simulated_robot': launch.substitutions.LaunchConfiguration('simulated_robot'),
                 'publish_odom_tf': launch.substitutions.LaunchConfiguration('publish_odom_tf'),
+                'robot_model': launch.substitutions.LaunchConfiguration('robot_model'),
         }])
 
     return LaunchDescription([
@@ -51,6 +55,7 @@ def generate_launch_description():
         odom_frame_arg,
         base_link_frame_arg,
         odom_topic_arg,
+        cmd_vel_topic_arg,
         simulated_robot_arg,
         publish_odom_tf_arg,
         update_rate_arg,

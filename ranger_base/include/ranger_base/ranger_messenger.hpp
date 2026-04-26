@@ -94,6 +94,7 @@ class RangerROSMessenger : public std::enable_shared_from_this<RangerROSMessenge
   std::string odom_frame_;
   std::string base_frame_;
   std::string odom_topic_name_;
+  std::string cmd_vel_topic_name_;
   int update_rate_;
   bool publish_odom_tf_;
 
